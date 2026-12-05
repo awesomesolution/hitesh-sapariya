@@ -1,15 +1,20 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <meta name="description" content="Hitesh Sapariya — Expert WordPress Developer & Custom Website Specialist. Professional web development services for businesses and startups. SEO-optimized, responsive websites that drive results." />
-  <title>Hitesh Sapariya — WordPress Developer & Website Specialist | Professional Web Development Services</title>
+  <title>Hitesh Sapariya — WordPress Developer &amp; Custom Website Specialist</title>
 
   <!-- Open Graph -->
-  <meta property="og:title" content="Hitesh Sapariya — WordPress Developer & Website Specialist" />
+  <meta property="og:title" content="Hitesh Sapariya — WordPress Developer &amp; Website Specialist" />
   <meta property="og:description" content="Transform your business with professional WordPress websites, custom web development, and SEO-optimized solutions. Get a website that converts visitors into customers." />
   <meta property="og:type" content="website" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
 
   <link rel="stylesheet" href="assets/styles.css" />
   <script type="application/ld+json">
@@ -25,228 +30,782 @@
   </script>
 </head>
 <body>
-  <header class="site-header">
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="glow glow-1"></div>
+    <div class="glow glow-2"></div>
+    <div class="grid-overlay"></div>
+  </div>
+
+  <div id="scroll-progress" class="scroll-progress" aria-hidden="true"></div>
+
+  <header class="site-header" id="site-header">
     <div class="container header-inner">
-      <a class="brand" href="#home">Hitesh Sapariya<span class="muted"> — Developer</span></a>
-      <button id="nav-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Toggle navigation">
-        <span class="hamburger"></span>
-      </button>
-      <nav id="primary-nav" class="primary-nav" role="navigation">
+      <a class="brand" href="#home" aria-label="Hitesh Sapariya Home">
+        <span class="brand-mark" aria-hidden="true">HS</span>
+        <span class="brand-text">
+          <span class="brand-name">Hitesh Sapariya</span>
+          <span class="brand-role">Web Specialist</span>
+        </span>
+      </a>
+
+      <nav id="primary-nav" class="primary-nav" role="navigation" aria-label="Primary Navigation">
         <ul>
-          <li><a href="#home">Intro</a></li>
-          <li><a href="#services">Services</a></li>
-          <li><a href="#work">Work</a></li>
-          <li><a href="#why">Why Choose Me</a></li>
-          <li><a href="#contact">Contact</a></li>
+          <li><a href="#home" class="nav-link active">Intro</a></li>
+          <li><a href="#services" class="nav-link">Services</a></li>
+          <li><a href="#work" class="nav-link">Work</a></li>
+          <li><a href="#why" class="nav-link">Why Me</a></li>
+          <li><a href="#contact" class="nav-link">Contact</a></li>
         </ul>
       </nav>
+
+      <div class="header-actions">
+        <button id="theme-toggle" class="icon-btn" type="button" aria-label="Toggle color theme" title="Switch theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+
+        <a class="btn btn-sm primary header-cta" href="#contact">Start Project</a>
+
+        <button id="nav-toggle" class="icon-btn nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Toggle navigation">
+          <span class="hamburger"></span>
+        </button>
+      </div>
     </div>
   </header>
 
   <main id="home">
+    <!-- Hero Section -->
     <section class="hero container">
-      <div class="hero-text">
-        <h1>Hi, I’m Hitesh Sapariya</h1>
-        <p class="lead">Expert WordPress Developer & Custom Website Specialist. I create high-converting, SEO-optimized websites that help businesses grow and succeed online.</p>
-        <p>
-          <a class="btn primary" href="#contact">Start Your Project</a>
-          <a class="btn ghost" href="#work">View My Work</a>
+      <div class="hero-content reveal">
+        <div class="availability-pill">
+          <span class="pulse-dot" aria-hidden="true"></span>
+          <span>Available for WordPress &amp; Custom Web Projects</span>
+        </div>
+
+        <h1>
+          Building <span class="gradient-text">High-Converting</span> Websites That Drive Real Growth
+        </h1>
+
+        <p class="lead">
+          Hi, I’m <strong>Hitesh Sapariya</strong> — an Expert WordPress Developer &amp; Custom Website Specialist crafting fast, SEO-ready, mobile-first digital experiences for businesses and startups.
         </p>
-      </div>
-    </section>
 
-    <section id="services" class="container section">
-      <h2>Professional Web Development Services</h2>
-      <p class="section-sub">Comprehensive solutions for your digital presence</p>
-      <div class="grid services-grid">
-        <div class="card">WordPress Website Development</div>
-        <div class="card">Custom Website Development</div>
-        <div class="card">E-commerce Solutions</div>
-        <div class="card">Business Website Design</div>
-        <div class="card">Landing Page Creation</div>
-        <div class="card">Website Redesign & Optimization</div>
-        <div class="card">Performance Optimization</div>
-        <div class="card">SEO-Friendly Development</div>
-        <div class="card">Mobile-Responsive Design</div>
-        <div class="card">Ongoing Maintenance & Support</div>
-      </div>
-    </section>
-
-    <section id="work" class="container section">
-      <h2>Portfolio of Successful Projects</h2>
-      <p class="section-sub">Real results for real businesses</p>
-
-      <div class="projects">
-        <article class="project-card">
-          <a class="project-link" href="http://www.drodesign.in" target="_blank" rel="noopener">
-            <img src="assets/images/drodesign.png" alt="drodesign.in — Business website screenshot" loading="lazy" />
+        <div class="hero-actions">
+          <a class="btn primary" href="#contact">
+            <span>Start Your Project</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14M12 5l7 7-7 7"></path>
+            </svg>
           </a>
+          <a class="btn ghost" href="#work">
+            <span>Explore Live Work</span>
+          </a>
+        </div>
+
+        <div class="hero-metrics" aria-label="Key highlights">
+          <div class="metric-item">
+            <span class="metric-value">11+</span>
+            <span class="metric-label">Featured Projects</span>
+          </div>
+          <div class="metric-divider" aria-hidden="true"></div>
+          <div class="metric-item">
+            <span class="metric-value">100%</span>
+            <span class="metric-label">Mobile Responsive</span>
+          </div>
+          <div class="metric-divider" aria-hidden="true"></div>
+          <div class="metric-item">
+            <span class="metric-value">SEO</span>
+            <span class="metric-label">Speed &amp; Conversion Ready</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Hero Showcase -->
+      <div class="hero-showcase reveal" data-delay="120">
+        <div class="spotlight-browser" id="hero-spotlight">
+          <div class="browser-chrome">
+            <div class="window-dots" aria-hidden="true">
+              <span></span><span></span><span></span>
+            </div>
+            <div class="browser-address">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+              </svg>
+              <span id="spotlight-url">astrakatdesigns.com</span>
+            </div>
+            <a id="spotlight-external" class="browser-open" href="https://www.astrakatdesigns.com/" target="_blank" rel="noopener" aria-label="Open featured project in new tab" title="Open live site">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                <polyline points="15 3 21 3 21 9"></polyline>
+                <line x1="10" y1="14" x2="21" y2="3"></line>
+              </svg>
+            </a>
+          </div>
+
+          <div class="spotlight-viewport">
+            <img id="spotlight-img" src="assets/images/astrakat.webp" alt="AstraKAT Designs preview" />
+            <div class="spotlight-overlay">
+              <span class="spotlight-tag" id="spotlight-tag">Interior Design Studio</span>
+              <h3 id="spotlight-title">AstraKAT Designs</h3>
+            </div>
+          </div>
+
+          <div class="spotlight-switcher" role="tablist" aria-label="Switch hero project preview">
+            <button type="button" class="switch-pill active" role="tab" aria-selected="true" data-index="0">AstraKAT</button>
+            <button type="button" class="switch-pill" role="tab" aria-selected="false" data-index="1">Bhavani Jewelers</button>
+            <button type="button" class="switch-pill" role="tab" aria-selected="false" data-index="2">Manifest w/ Jaya</button>
+            <button type="button" class="switch-pill" role="tab" aria-selected="false" data-index="3">RNG Realty</button>
+          </div>
+        </div>
+
+        <div class="floating-badge badge-top" aria-hidden="true">
+          <span class="badge-icon">⚡</span>
+          <div>
+            <strong>Fast Core Web Vitals</strong>
+            <small>Optimized assets &amp; clean code</small>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Capabilities Marquee -->
+    <div class="capabilities-strip" aria-label="Core technologies and skills">
+      <div class="marquee-track">
+        <div class="marquee-group">
+          <span>WordPress Architecture</span>
+          <span>•</span>
+          <span>Custom HTML / CSS / JS</span>
+          <span>•</span>
+          <span>WooCommerce &amp; E-Commerce</span>
+          <span>•</span>
+          <span>Technical &amp; On-Page SEO</span>
+          <span>•</span>
+          <span>Conversion-First UI/UX</span>
+          <span>•</span>
+          <span>Speed Optimization</span>
+          <span>•</span>
+          <span>Responsive Web Design</span>
+          <span>•</span>
+        </div>
+        <div class="marquee-group" aria-hidden="true">
+          <span>WordPress Architecture</span>
+          <span>•</span>
+          <span>Custom HTML / CSS / JS</span>
+          <span>•</span>
+          <span>WooCommerce &amp; E-Commerce</span>
+          <span>•</span>
+          <span>Technical &amp; On-Page SEO</span>
+          <span>•</span>
+          <span>Conversion-First UI/UX</span>
+          <span>•</span>
+          <span>Speed Optimization</span>
+          <span>•</span>
+          <span>Responsive Web Design</span>
+          <span>•</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Services Section -->
+    <section id="services" class="container section">
+      <div class="section-header reveal">
+        <span class="eyebrow">Capabilities</span>
+        <h2>Professional Web Development Services</h2>
+        <p class="section-sub">Comprehensive, end-to-end web solutions tailored to elevate your brand and convert visitors into paying customers.</p>
+      </div>
+
+      <div class="services-grid">
+        <article class="service-card spotlight-card reveal">
+          <div class="service-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"></circle><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
+          </div>
+          <h3>WordPress Website Development</h3>
+          <p>Flexible, easy-to-manage WordPress sites built cleanly for scalability, security, and effortless content updates.</p>
+        </article>
+
+        <article class="service-card spotlight-card reveal">
+          <div class="service-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+          </div>
+          <h3>Custom Website Development</h3>
+          <p>Bespoke front-end &amp; tailored web solutions engineered without bloated templates for distinct brand identity.</p>
+        </article>
+
+        <article class="service-card spotlight-card reveal">
+          <div class="service-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
+          </div>
+          <h3>E-commerce Solutions</h3>
+          <p>High-trust online storefronts with intuitive product catalogs, smooth checkout flows, and secure payment integration.</p>
+        </article>
+
+        <article class="service-card spotlight-card reveal">
+          <div class="service-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="2"></rect><path d="M3 9h18M9 21V9"></path></svg>
+          </div>
+          <h3>Business Website Design</h3>
+          <p>Credibility-building corporate websites structured to communicate your value clearly and generate qualified leads.</p>
+        </article>
+
+        <article class="service-card spotlight-card reveal">
+          <div class="service-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+          </div>
+          <h3>Landing Page Creation</h3>
+          <p>Focused campaign &amp; lead-generation landing pages crafted for maximum conversion rates and clear CTAs.</p>
+        </article>
+
+        <article class="service-card spotlight-card reveal">
+          <div class="service-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path><path d="M3 3v5h5"></path><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"></path><path d="M16 16h5v5"></path></svg>
+          </div>
+          <h3>Website Redesign &amp; Optimization</h3>
+          <p>Transform outdated, underperforming sites into modern, visually cohesive experiences that keep visitors engaged.</p>
+        </article>
+
+        <article class="service-card spotlight-card reveal">
+          <div class="service-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"></path></svg>
+          </div>
+          <h3>Performance Optimization</h3>
+          <p>Asset compression, caching, and lean code architecture to deliver snappy page loads and lower bounce rates.</p>
+        </article>
+
+        <article class="service-card spotlight-card reveal">
+          <div class="service-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg>
+          </div>
+          <h3>SEO-Friendly Development</h3>
+          <p>Clean semantic HTML, structured metadata, fast load times, and on-page best practices built in from day one.</p>
+        </article>
+
+        <article class="service-card spotlight-card reveal">
+          <div class="service-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="2" width="14" height="20" rx="2"></rect><line x1="12" y1="18" x2="12.01" y2="18"></line></svg>
+          </div>
+          <h3>Mobile-Responsive Design</h3>
+          <p>Pixel-accurate layouts tested across smartphones, tablets, and desktop screens for seamless usability everywhere.</p>
+        </article>
+
+        <article class="service-card spotlight-card reveal">
+          <div class="service-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+          </div>
+          <h3>Ongoing Maintenance &amp; Support</h3>
+          <p>Reliable backups, updates, security monitoring, and feature enhancements so your website stays worry-free.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Portfolio Work Section -->
+    <section id="work" class="container section">
+      <div class="section-header-row reveal">
+        <div class="section-header">
+          <span class="eyebrow">Selected Work</span>
+          <h2>Portfolio of Successful Projects</h2>
+          <p class="section-sub">Real websites delivering measurable credibility, leads, and growth for clients across industries.</p>
+        </div>
+
+        <div class="filter-bar" role="tablist" aria-label="Filter projects by category">
+          <button type="button" class="filter-btn active" role="tab" aria-selected="true" data-filter="all">All <span class="count">11</span></button>
+          <button type="button" class="filter-btn" role="tab" aria-selected="false" data-filter="business">Business &amp; SaaS <span class="count">5</span></button>
+          <button type="button" class="filter-btn" role="tab" aria-selected="false" data-filter="luxury">Luxury &amp; Design <span class="count">2</span></button>
+          <button type="button" class="filter-btn" role="tab" aria-selected="false" data-filter="coaching">Coaching &amp; Realty <span class="count">2</span></button>
+          <button type="button" class="filter-btn" role="tab" aria-selected="false" data-filter="demo">Demos <span class="count">2</span></button>
+        </div>
+      </div>
+
+      <div class="projects-grid" id="projects-grid">
+        <article class="project-card spotlight-card reveal" data-category="business" data-title="drodesign.in" data-tag="Corporate Business" data-url="http://www.drodesign.in" data-img="assets/images/drodesign.png" data-desc="Business website built for a corporate audience with clear service pages, contact forms, and a mobile-friendly layout." data-highlights="Corporate UI|Service Architecture|Lead Forms|Mobile Responsive">
+          <div class="project-media">
+            <div class="mini-browser-bar" aria-hidden="true">
+              <span></span><span></span><span></span>
+              <small>drodesign.in</small>
+            </div>
+            <img src="assets/images/drodesign.png" alt="drodesign.in — Business website screenshot" loading="lazy" />
+            <div class="media-actions">
+              <button type="button" class="preview-trigger">Quick Preview</button>
+            </div>
+          </div>
           <div class="project-body">
+            <div class="project-meta">
+              <span class="project-badge">Corporate Business</span>
+            </div>
             <h3><a href="http://www.drodesign.in" target="_blank" rel="noopener">drodesign.in</a></h3>
             <p>Business website built for a corporate audience with clear service pages, contact forms, and a mobile-friendly layout.</p>
+            <div class="project-footer">
+              <button type="button" class="text-btn preview-trigger">Inspect Project</button>
+              <a class="visit-link" href="http://www.drodesign.in" target="_blank" rel="noopener">Visit Live ↗</a>
+            </div>
           </div>
         </article>
 
-        <article class="project-card">
-          <a class="project-link" href="https://www.astrakatdesigns.com/" target="_blank" rel="noopener">
+        <article class="project-card spotlight-card reveal" data-category="luxury" data-title="AstraKAT Designs" data-tag="Interior Design" data-url="https://www.astrakatdesigns.com/" data-img="assets/images/astrakat.webp" data-desc="Premium website for an interior design studio delivering bespoke furniture and interior design across London and the South East." data-highlights="Luxury Visuals|Portfolio Showcase|Bespoke Brand Feel|Fast WebP Assets">
+          <div class="project-media">
+            <div class="mini-browser-bar" aria-hidden="true">
+              <span></span><span></span><span></span>
+              <small>astrakatdesigns.com</small>
+            </div>
             <img src="assets/images/astrakat.webp" alt="AstraKAT Designs — Bespoke furniture and interior design website" loading="lazy" />
-          </a>
+            <div class="media-actions">
+              <button type="button" class="preview-trigger">Quick Preview</button>
+            </div>
+          </div>
           <div class="project-body">
+            <div class="project-meta">
+              <span class="project-badge">Interior Design</span>
+            </div>
             <h3><a href="https://www.astrakatdesigns.com/" target="_blank" rel="noopener">AstraKAT Designs</a></h3>
             <p>Premium website for an interior design studio delivering bespoke furniture and interior design across London and the South East.</p>
+            <div class="project-footer">
+              <button type="button" class="text-btn preview-trigger">Inspect Project</button>
+              <a class="visit-link" href="https://www.astrakatdesigns.com/" target="_blank" rel="noopener">Visit Live ↗</a>
+            </div>
           </div>
         </article>
 
-        <article class="project-card">
-          <a class="project-link" href="https://manifestwithjaya.com/" target="_blank" rel="noopener">
+        <article class="project-card spotlight-card reveal" data-category="coaching" data-title="Manifest with Jaya" data-tag="Coaching &amp; Wellness" data-url="https://manifestwithjaya.com/" data-img="assets/images/manifest-with-jaya.jpeg" data-desc="Personalised life coaching and energy healing website featuring Jaya Kotta’s coaching programmes, manifestation resources, and client transformations." data-highlights="Personal Brand|Program Showcase|Booking &amp; Inquiries|Story-Driven Layout">
+          <div class="project-media">
+            <div class="mini-browser-bar" aria-hidden="true">
+              <span></span><span></span><span></span>
+              <small>manifestwithjaya.com</small>
+            </div>
             <img src="assets/images/manifest-with-jaya.jpeg" alt="Manifest with Jaya — Life coaching and energy healing website" loading="lazy" />
-          </a>
+            <div class="media-actions">
+              <button type="button" class="preview-trigger">Quick Preview</button>
+            </div>
+          </div>
           <div class="project-body">
+            <div class="project-meta">
+              <span class="project-badge">Coaching &amp; Wellness</span>
+            </div>
             <h3><a href="https://manifestwithjaya.com/" target="_blank" rel="noopener">Manifest with Jaya</a></h3>
             <p>Personalised life coaching and energy healing website featuring Jaya Kotta’s coaching programmes, manifestation resources, and client transformations.</p>
+            <div class="project-footer">
+              <button type="button" class="text-btn preview-trigger">Inspect Project</button>
+              <a class="visit-link" href="https://manifestwithjaya.com/" target="_blank" rel="noopener">Visit Live ↗</a>
+            </div>
           </div>
         </article>
 
-        <article class="project-card">
-          <a class="project-link" href="http://www.pixel2prospect.com" target="_blank" rel="noopener">
+        <article class="project-card spotlight-card reveal" data-category="business" data-title="pixel2prospect.com" data-tag="Marketing &amp; Lead Gen" data-url="http://www.pixel2prospect.com" data-img="assets/images/pixel2prospect.png" data-desc="Marketing-focused website tailored to lead-generation with landing pages, analytics setup, and on-page SEO best practices." data-highlights="Conversion Copy|Landing Pages|On-Page SEO|Analytics Setup">
+          <div class="project-media">
+            <div class="mini-browser-bar" aria-hidden="true">
+              <span></span><span></span><span></span>
+              <small>pixel2prospect.com</small>
+            </div>
             <img src="assets/images/pixel2prospect.png" alt="pixel2prospect.com — Marketing-focused website screenshot" loading="lazy" />
-          </a>
+            <div class="media-actions">
+              <button type="button" class="preview-trigger">Quick Preview</button>
+            </div>
+          </div>
           <div class="project-body">
+            <div class="project-meta">
+              <span class="project-badge">Marketing &amp; Lead Gen</span>
+            </div>
             <h3><a href="http://www.pixel2prospect.com" target="_blank" rel="noopener">pixel2prospect.com</a></h3>
             <p>Marketing-focused website tailored to lead-generation with landing pages, analytics setup, and on-page SEO best practices.</p>
+            <div class="project-footer">
+              <button type="button" class="text-btn preview-trigger">Inspect Project</button>
+              <a class="visit-link" href="http://www.pixel2prospect.com" target="_blank" rel="noopener">Visit Live ↗</a>
+            </div>
           </div>
         </article>
 
-        <article class="project-card">
-          <a class="project-link" href="https://www.gnineindia.com" target="_blank" rel="noopener">
+        <article class="project-card spotlight-card reveal" data-category="business" data-title="gnineindia.com" data-tag="Corporate Presence" data-url="https://www.gnineindia.com" data-img="assets/images/gnine.png" data-desc="Professional website developed for Gnine India, showcasing their services and expertise." data-highlights="Service Directory|Brand Authority|Responsive Grid|Contact Funnel">
+          <div class="project-media">
+            <div class="mini-browser-bar" aria-hidden="true">
+              <span></span><span></span><span></span>
+              <small>gnineindia.com</small>
+            </div>
             <img src="assets/images/gnine.png" alt="gnineindia.com — Website screenshot" loading="lazy" />
-          </a>
+            <div class="media-actions">
+              <button type="button" class="preview-trigger">Quick Preview</button>
+            </div>
+          </div>
           <div class="project-body">
+            <div class="project-meta">
+              <span class="project-badge">Corporate Presence</span>
+            </div>
             <h3><a href="https://www.gnineindia.com" target="_blank" rel="noopener">gnineindia.com</a></h3>
             <p>Professional website developed for Gnine India, showcasing their services and expertise.</p>
+            <div class="project-footer">
+              <button type="button" class="text-btn preview-trigger">Inspect Project</button>
+              <a class="visit-link" href="https://www.gnineindia.com" target="_blank" rel="noopener">Visit Live ↗</a>
+            </div>
           </div>
         </article>
 
-        <article class="project-card">
-          <a class="project-link" href="https://www.pipplindia.com" target="_blank" rel="noopener">
+        <article class="project-card spotlight-card reveal" data-category="business" data-title="pipplindia.com" data-tag="Custom Business" data-url="https://www.pipplindia.com" data-img="assets/images/pippl.png" data-desc="Custom website built for Pippl, featuring modern design and responsive layout." data-highlights="Custom Layout|Modern Aesthetics|Cross-Device UI|Clean Performance">
+          <div class="project-media">
+            <div class="mini-browser-bar" aria-hidden="true">
+              <span></span><span></span><span></span>
+              <small>pipplindia.com</small>
+            </div>
             <img src="assets/images/pippl.png" alt="pipplindia.com — Website screenshot" loading="lazy" />
-          </a>
+            <div class="media-actions">
+              <button type="button" class="preview-trigger">Quick Preview</button>
+            </div>
+          </div>
           <div class="project-body">
+            <div class="project-meta">
+              <span class="project-badge">Custom Business</span>
+            </div>
             <h3><a href="https://www.pipplindia.com" target="_blank" rel="noopener">pipplindia.com</a></h3>
             <p>Custom website built for Pippl, featuring modern design and responsive layout.</p>
+            <div class="project-footer">
+              <button type="button" class="text-btn preview-trigger">Inspect Project</button>
+              <a class="visit-link" href="https://www.pipplindia.com" target="_blank" rel="noopener">Visit Live ↗</a>
+            </div>
           </div>
         </article>
 
-        <article class="project-card">
-          <a class="project-link" href="http://www.rngrealty.com" target="_blank" rel="noopener">
+        <article class="project-card spotlight-card reveal" data-category="coaching" data-title="rngrealty.com" data-tag="Real Estate" data-url="http://www.rngrealty.com" data-img="assets/images/rngrealty.png" data-desc="Real estate website for RNG Realty, designed to attract clients and showcase properties." data-highlights="Property Listings|Buyer Inquiry Flow|Visual Showcase|SEO Ready">
+          <div class="project-media">
+            <div class="mini-browser-bar" aria-hidden="true">
+              <span></span><span></span><span></span>
+              <small>rngrealty.com</small>
+            </div>
             <img src="assets/images/rngrealty.png" alt="rngrealty.com — Website screenshot" loading="lazy" />
-          </a>
+            <div class="media-actions">
+              <button type="button" class="preview-trigger">Quick Preview</button>
+            </div>
+          </div>
           <div class="project-body">
+            <div class="project-meta">
+              <span class="project-badge">Real Estate</span>
+            </div>
             <h3><a href="http://www.rngrealty.com" target="_blank" rel="noopener">rngrealty.com</a></h3>
             <p>Real estate website for RNG Realty, designed to attract clients and showcase properties.</p>
+            <div class="project-footer">
+              <button type="button" class="text-btn preview-trigger">Inspect Project</button>
+              <a class="visit-link" href="http://www.rngrealty.com" target="_blank" rel="noopener">Visit Live ↗</a>
+            </div>
           </div>
         </article>
 
-        <article class="project-card">
-          <a class="project-link" href="https://www.embfile.com/" target="_blank" rel="noopener">
+        <article class="project-card spotlight-card reveal" data-category="business" data-title="embfile.com" data-tag="File Solutions" data-url="https://www.embfile.com/" data-img="assets/images/embfile.png" data-desc="Professional website for Embfile, providing file management solutions and services." data-highlights="Solution Showcase|Structured UX|Fast Navigation|Mobile Optimized">
+          <div class="project-media">
+            <div class="mini-browser-bar" aria-hidden="true">
+              <span></span><span></span><span></span>
+              <small>embfile.com</small>
+            </div>
             <img src="assets/images/embfile.png" alt="embfile.com — Website screenshot" loading="lazy" />
-          </a>
+            <div class="media-actions">
+              <button type="button" class="preview-trigger">Quick Preview</button>
+            </div>
+          </div>
           <div class="project-body">
+            <div class="project-meta">
+              <span class="project-badge">File Solutions</span>
+            </div>
             <h3><a href="https://www.embfile.com/" target="_blank" rel="noopener">embfile.com</a></h3>
             <p>Professional website for Embfile, providing file management solutions and services.</p>
+            <div class="project-footer">
+              <button type="button" class="text-btn preview-trigger">Inspect Project</button>
+              <a class="visit-link" href="https://www.embfile.com/" target="_blank" rel="noopener">Visit Live ↗</a>
+            </div>
           </div>
         </article>
 
-        <article class="project-card">
-          <a class="project-link" href="https://www.bhavanijewelers.com/" target="_blank" rel="noopener">
+        <article class="project-card spotlight-card reveal" data-category="luxury" data-title="bhavanijewelers.com" data-tag="Luxury Jewelry" data-url="https://www.bhavanijewelers.com/" data-img="assets/images/bhavanijewelers.png" data-desc="Elegant jewelry website for Bhavani Jewelers, showcasing exquisite collections and craftsmanship." data-highlights="Luxury Presentation|Collection Gallery|Trust Aesthetics|Responsive Catalog">
+          <div class="project-media">
+            <div class="mini-browser-bar" aria-hidden="true">
+              <span></span><span></span><span></span>
+              <small>bhavanijewelers.com</small>
+            </div>
             <img src="assets/images/bhavanijewelers.png" alt="bhavanijewelers.com — Jewelry website screenshot" loading="lazy" />
-          </a>
+            <div class="media-actions">
+              <button type="button" class="preview-trigger">Quick Preview</button>
+            </div>
+          </div>
           <div class="project-body">
+            <div class="project-meta">
+              <span class="project-badge">Luxury Jewelry</span>
+            </div>
             <h3><a href="https://www.bhavanijewelers.com/" target="_blank" rel="noopener">bhavanijewelers.com</a></h3>
             <p>Elegant jewelry website for Bhavani Jewelers, showcasing exquisite collections and craftsmanship.</p>
+            <div class="project-footer">
+              <button type="button" class="text-btn preview-trigger">Inspect Project</button>
+              <a class="visit-link" href="https://www.bhavanijewelers.com/" target="_blank" rel="noopener">Visit Live ↗</a>
+            </div>
           </div>
         </article>
 
-        <article class="project-card">
-          <a class="project-link" href="https://aurelia-jewelry-hg6g.arcada.app" target="_blank" rel="noopener">
+        <article class="project-card spotlight-card reveal" data-category="demo" data-title="Aurelia Jewelry (Demo)" data-tag="E-Commerce Concept" data-url="https://aurelia-jewelry-hg6g.arcada.app" data-img="assets/images/aurelia.png" data-desc="Demo website for Aurelia Jewelry, demonstrating modern e-commerce design and functionality." data-highlights="E-Commerce UX|Modern Storefront|Interactive Cards|Responsive Grid">
+          <div class="project-media">
+            <div class="mini-browser-bar" aria-hidden="true">
+              <span></span><span></span><span></span>
+              <small>aurelia-jewelry.arcada.app</small>
+            </div>
             <img src="assets/images/aurelia.png" alt="aurelia-jewelry — Demo website screenshot" loading="lazy" />
-          </a>
+            <div class="media-actions">
+              <button type="button" class="preview-trigger">Quick Preview</button>
+            </div>
+          </div>
           <div class="project-body">
+            <div class="project-meta">
+              <span class="project-badge">E-Commerce Demo</span>
+            </div>
             <h3><a href="https://aurelia-jewelry-hg6g.arcada.app" target="_blank" rel="noopener">Aurelia Jewelry (Demo)</a></h3>
             <p>Demo website for Aurelia Jewelry, demonstrating modern e-commerce design and functionality.</p>
+            <div class="project-footer">
+              <button type="button" class="text-btn preview-trigger">Inspect Project</button>
+              <a class="visit-link" href="https://aurelia-jewelry-hg6g.arcada.app" target="_blank" rel="noopener">Visit Live ↗</a>
+            </div>
           </div>
         </article>
 
-        <article class="project-card">
-          <a class="project-link" href="https://lightgoldenrodyellow-hippopotamus-106053.hostingersite.com/" target="_blank" rel="noopener">
+        <article class="project-card spotlight-card reveal" data-category="demo" data-title="Demo Website" data-tag="Interactive Concept" data-url="https://lightgoldenrodyellow-hippopotamus-106053.hostingersite.com/" data-img="assets/images/demo.png" data-desc="Demo website showcasing advanced web development techniques and responsive design." data-highlights="Custom Styling|Fluid Layouts|Modern Components|Responsive UI">
+          <div class="project-media">
+            <div class="mini-browser-bar" aria-hidden="true">
+              <span></span><span></span><span></span>
+              <small>hostingersite.com</small>
+            </div>
             <img src="assets/images/demo.png" alt="Demo website — Website screenshot" loading="lazy" />
-          </a>
+            <div class="media-actions">
+              <button type="button" class="preview-trigger">Quick Preview</button>
+            </div>
+          </div>
           <div class="project-body">
+            <div class="project-meta">
+              <span class="project-badge">Interactive Demo</span>
+            </div>
             <h3><a href="https://lightgoldenrodyellow-hippopotamus-106053.hostingersite.com/" target="_blank" rel="noopener">Demo Website</a></h3>
             <p>Demo website showcasing advanced web development techniques and responsive design.</p>
+            <div class="project-footer">
+              <button type="button" class="text-btn preview-trigger">Inspect Project</button>
+              <a class="visit-link" href="https://lightgoldenrodyellow-hippopotamus-106053.hostingersite.com/" target="_blank" rel="noopener">Visit Live ↗</a>
+            </div>
           </div>
         </article>
-
       </div>
-
     </section>
 
+    <!-- Process & Why Choose Me Section -->
     <section id="why" class="container section">
-      <h2>Why Choose Professional Web Development?</h2>
-      <p class="section-sub">Benefits that drive business growth</p>
-      <ul class="features-list">
-        <li>Modern, mobile-responsive designs that work on all devices</li>
-        <li>SEO-optimized code for better search engine rankings</li>
-        <li>Lightning-fast loading speeds for better user experience</li>
-        <li>Conversion-focused design that turns visitors into customers</li>
-        <li>Professional quality that builds trust and credibility</li>
-        <li>Ongoing support and maintenance for long-term success</li>
-        <li>Custom solutions tailored to your specific business needs</li>
-        <li>Proven track record of successful project delivery</li>
-      </ul>
-    </section>
+      <div class="section-header reveal">
+        <span class="eyebrow">How We Work</span>
+        <h2>Why Choose Professional Web Development?</h2>
+        <p class="section-sub">A clear, collaborative workflow paired with engineering standards that drive measurable business growth.</p>
+      </div>
 
-    <section id="contact" class="container section contact-section">
-      <h2>Ready to Start Your Project?</h2>
-      <p class="section-sub">Let's discuss your vision and bring it to life</p>
-
-      <div class="contact-grid">
-        <div class="contact-card">
-          <h3>WhatsApp</h3>
-          <p>Quick messages and project updates.</p>
-          <p><a class="contact-link" href="https://wa.me/919824872103" target="_blank" rel="noopener">Message me on WhatsApp</a></p>
+      <div class="process-grid reveal">
+        <div class="process-step">
+          <span class="step-num">01</span>
+          <h3>Discovery &amp; Strategy</h3>
+          <p>We align on your business goals, target audience, and conversion objectives before writing a single line of code.</p>
         </div>
-
-        <div class="contact-card">
-          <h3>Email</h3>
-          <p>Send project details or a brief.</p>
-          <p><a class="contact-link" href="mailto:hitesh.hpk.hp@gmail.com">hitesh.hpk.hp@gmail.com</a></p>
+        <div class="process-step">
+          <span class="step-num">02</span>
+          <h3>UI/UX &amp; Structure</h3>
+          <p>Clean layouts, clear visual hierarchy, and mobile-first user journeys engineered to build immediate visitor trust.</p>
+        </div>
+        <div class="process-step">
+          <span class="step-num">03</span>
+          <h3>Build &amp; SEO Setup</h3>
+          <p>Precision WordPress or custom development with optimized media, semantic code, and foundational on-page SEO.</p>
+        </div>
+        <div class="process-step">
+          <span class="step-num">04</span>
+          <h3>Launch &amp; Support</h3>
+          <p>Thorough cross-device testing, smooth deployment, and reliable ongoing maintenance as your business grows.</p>
         </div>
       </div>
 
-      <form class="contact-form" action="https://formspree.io/f/xkogzlaz" method="POST">
-        <h3>Or send a quick message</h3>
-        <label for="name">Name</label>
-        <input id="name" name="name" type="text" required />
-        <label for="email">Email</label>
-        <input id="email" name="email" type="email" required />
-        <label for="message">Message</label>
-        <textarea id="message" name="message" rows="5" required></textarea>
-        <!-- Honeypot field for spam prevention -->
-        <div style="display:none;">
-          <label for="website">Website</label>
-          <input id="website" name="_gotcha" type="text" />
+      <div class="benefits-grid">
+        <div class="benefit-item reveal">
+          <span class="check-badge" aria-hidden="true">✓</span>
+          <span>Modern, mobile-responsive designs that work seamlessly on all devices</span>
         </div>
-        <button class="btn primary" type="submit">Send</button>
-      </form>
+        <div class="benefit-item reveal">
+          <span class="check-badge" aria-hidden="true">✓</span>
+          <span>SEO-optimized code built for stronger search engine visibility</span>
+        </div>
+        <div class="benefit-item reveal">
+          <span class="check-badge" aria-hidden="true">✓</span>
+          <span>Lightning-fast loading speeds for superior user experience</span>
+        </div>
+        <div class="benefit-item reveal">
+          <span class="check-badge" aria-hidden="true">✓</span>
+          <span>Conversion-focused design that turns visitors into customers</span>
+        </div>
+        <div class="benefit-item reveal">
+          <span class="check-badge" aria-hidden="true">✓</span>
+          <span>Professional quality that builds instant trust and credibility</span>
+        </div>
+        <div class="benefit-item reveal">
+          <span class="check-badge" aria-hidden="true">✓</span>
+          <span>Ongoing support and maintenance for long-term success</span>
+        </div>
+        <div class="benefit-item reveal">
+          <span class="check-badge" aria-hidden="true">✓</span>
+          <span>Custom solutions tailored to your specific business needs</span>
+        </div>
+        <div class="benefit-item reveal">
+          <span class="check-badge" aria-hidden="true">✓</span>
+          <span>Proven track record of successful live project delivery</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="container section contact-section">
+      <div class="section-header reveal">
+        <span class="eyebrow">Get In Touch</span>
+        <h2>Ready to Start Your Project?</h2>
+        <p class="section-sub">Let’s discuss your vision and bring a high-performing website to life.</p>
+      </div>
+
+      <div class="contact-layout">
+        <div class="contact-info reveal">
+          <div class="contact-card spotlight-card">
+            <div class="contact-card-head">
+              <div class="contact-icon whatsapp-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
+              </div>
+              <div>
+                <h3>WhatsApp</h3>
+                <p>Quick messages and project updates.</p>
+              </div>
+            </div>
+            <a class="btn btn-sm ghost full-width" href="https://wa.me/919824872103" target="_blank" rel="noopener">
+              Message on WhatsApp ↗
+            </a>
+          </div>
+
+          <div class="contact-card spotlight-card">
+            <div class="contact-card-head">
+              <div class="contact-icon email-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path></svg>
+              </div>
+              <div>
+                <h3>Email</h3>
+                <p>Send project details or a brief.</p>
+              </div>
+            </div>
+            <div class="email-actions">
+              <a class="contact-link" href="mailto:hitesh.hpk.hp@gmail.com">hitesh.hpk.hp@gmail.com</a>
+              <button type="button" id="copy-email-btn" class="copy-btn" data-email="hitesh.hpk.hp@gmail.com" aria-label="Copy email address">
+                Copy
+              </button>
+            </div>
+          </div>
+
+          <div class="response-note">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            <span>Typically responds within a few hours</span>
+          </div>
+        </div>
+
+        <form class="contact-form spotlight-card reveal" action="https://formspree.io/f/xkogzlaz" method="POST">
+          <h3>Send a Project Inquiry</h3>
+          <p class="form-sub">Select a topic or describe what you need below.</p>
+
+          <div class="topic-chips" role="group" aria-label="Quick select project type">
+            <button type="button" class="topic-chip" data-topic="WordPress Website">WordPress Site</button>
+            <button type="button" class="topic-chip" data-topic="Custom Website">Custom Build</button>
+            <button type="button" class="topic-chip" data-topic="E-Commerce Store">E-Commerce</button>
+            <button type="button" class="topic-chip" data-topic="Website Redesign &amp; SEO">Redesign / SEO</button>
+          </div>
+
+          <div class="form-row">
+            <div class="field">
+              <label for="name">Name</label>
+              <input id="name" name="name" type="text" placeholder="Your full name" required />
+            </div>
+            <div class="field">
+              <label for="email">Email</label>
+              <input id="email" name="email" type="email" placeholder="you@company.com" required />
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="message">Project Details</label>
+            <textarea id="message" name="message" rows="5" placeholder="Tell me about your business, goals, and timeline..." required></textarea>
+          </div>
+
+          <!-- Honeypot field for spam prevention -->
+          <div style="display:none;" aria-hidden="true">
+            <label for="website">Website</label>
+            <input id="website" name="_gotcha" type="text" tabindex="-1" autocomplete="off" />
+          </div>
+
+          <div id="form-status" class="form-status" role="status" aria-live="polite"></div>
+
+          <button class="btn primary full-width" type="submit">
+            <span>Send Message</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="22" y1="2" x2="11" y2="13"></line>
+              <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+            </svg>
+          </button>
+        </form>
+      </div>
     </section>
   </main>
 
   <footer class="site-footer">
-    <div class="container">
-      <p>© <span id="year"></span> Hitesh Sapariya — Professional Website and Application Developer</p>
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="brand-mark" aria-hidden="true">HS</span>
+        <div>
+          <strong>Hitesh Sapariya</strong>
+          <p>© <span id="year">2026</span> Hitesh Sapariya — Professional Website and Application Developer</p>
+        </div>
+      </div>
+      <div class="footer-links">
+        <a href="#services">Services</a>
+        <a href="#work">Work</a>
+        <a href="#why">Why Me</a>
+        <a href="#contact">Contact</a>
+      </div>
     </div>
   </footer>
+
+  <!-- Project Quick Preview Modal -->
+  <div id="project-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+    <div class="modal-backdrop" data-close-modal="true"></div>
+    <div class="modal-dialog">
+      <button type="button" class="modal-close" id="modal-close" aria-label="Close project preview">✕</button>
+      <div class="modal-media">
+        <img id="modal-img" src="" alt="" />
+      </div>
+      <div class="modal-content">
+        <span id="modal-tag" class="project-badge"></span>
+        <h3 id="modal-title"></h3>
+        <p id="modal-desc"></p>
+        <div id="modal-highlights" class="modal-highlights"></div>
+        <div class="modal-actions">
+          <a id="modal-live-link" class="btn primary" href="#" target="_blank" rel="noopener">
+            <span>Visit Live Website</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+              <polyline points="15 3 21 3 21 9"></polyline>
+              <line x1="10" y1="14" x2="21" y2="3"></line>
+            </svg>
+          </a>
+          <a class="btn ghost" href="#contact" id="modal-inquire-btn">Request Similar Project</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Back to top button -->
+  <button id="back-to-top" class="back-to-top" type="button" aria-label="Back to top" title="Back to top">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M18 15l-6-6-6 6"></path>
+    </svg>
+  </button>
+
+  <!-- Toast notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
   <script src="assets/scripts.js"></script>
 </body>
