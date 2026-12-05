@@ -31,6 +31,8 @@
 </head>
 <body>
   <div class="ambient-bg" aria-hidden="true">
+    <canvas id="ambient-canvas" class="ambient-canvas"></canvas>
+    <div id="cursor-aura" class="cursor-aura"></div>
     <div class="glow glow-1"></div>
     <div class="glow glow-2"></div>
     <div class="grid-overlay"></div>
@@ -41,7 +43,21 @@
   <header class="site-header" id="site-header">
     <div class="container header-inner">
       <a class="brand" href="#home" aria-label="Hitesh Sapariya Home">
-        <span class="brand-mark" aria-hidden="true">HS</span>
+        <span class="brand-mark" aria-hidden="true">
+          <svg class="brand-svg" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="hs-grad-hdr" x1="4" y1="4" x2="36" y2="36" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#38bdf8"/>
+                <stop offset="55%" stop-color="#818cf8"/>
+                <stop offset="100%" stop-color="#c084fc"/>
+              </linearGradient>
+            </defs>
+            <rect x="1.5" y="1.5" width="37" height="37" rx="10.5" stroke="url(#hs-grad-hdr)" stroke-opacity="0.55" stroke-width="1.25"/>
+            <path class="logo-glyph logo-glow" d="M10.5 11.5V28.5M18.5 11.5V28.5M10.5 20H18.5M29.5 12.5H24C22.6 12.5 22 13.3 22 14.5V17.2C22 18.4 22.8 19.2 24 19.4L27.5 20C28.8 20.2 29.5 21 29.5 22.3V26.2C29.5 27.6 28.7 28.5 27.2 28.5H22" stroke="url(#hs-grad-hdr)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <path class="logo-glyph logo-core" d="M10.5 11.5V28.5M18.5 11.5V28.5M10.5 20H18.5M29.5 12.5H24C22.6 12.5 22 13.3 22 14.5V17.2C22 18.4 22.8 19.2 24 19.4L27.5 20C28.8 20.2 29.5 21 29.5 22.3V26.2C29.5 27.6 28.7 28.5 27.2 28.5H22" stroke="#f8fafc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle class="logo-node" cx="30" cy="12.5" r="2.1" fill="#38bdf8"/>
+          </svg>
+        </span>
         <span class="brand-text">
           <span class="brand-name">Hitesh Sapariya</span>
           <span class="brand-role">Web Specialist</span>
@@ -49,6 +65,7 @@
       </a>
 
       <nav id="primary-nav" class="primary-nav" role="navigation" aria-label="Primary Navigation">
+        <span class="nav-pill-indicator" id="nav-pill-indicator" aria-hidden="true"></span>
         <ul>
           <li><a href="#home" class="nav-link active">Intro</a></li>
           <li><a href="#services" class="nav-link">Services</a></li>
@@ -59,6 +76,15 @@
       </nav>
 
       <div class="header-actions">
+        <button id="cmd-trigger" class="cmd-trigger" type="button" aria-label="Open quick command palette" title="Quick search & actions (Ctrl+K)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <path d="m21 21-4.3-4.3"></path>
+          </svg>
+          <span class="cmd-trigger-label">Quick Jump</span>
+          <kbd>⌘K</kbd>
+        </button>
+
         <button id="theme-toggle" class="icon-btn" type="button" aria-label="Toggle color theme" title="Switch theme">
           <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="12" cy="12" r="4"></circle>
@@ -69,7 +95,12 @@
           </svg>
         </button>
 
-        <a class="btn btn-sm primary header-cta" href="#contact">Start Project</a>
+        <a class="btn btn-sm primary header-cta magnetic" href="#contact">
+          <span>Start Project</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5 12h14M12 5l7 7-7 7"></path>
+          </svg>
+        </a>
 
         <button id="nav-toggle" class="icon-btn nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Toggle navigation">
           <span class="hamburger"></span>
@@ -88,7 +119,7 @@
         </div>
 
         <h1>
-          Building <span class="gradient-text">High-Converting</span> Websites That Drive Real Growth
+          Building <span class="gradient-text kinetic-accent">High-Converting</span> Websites That Drive Real Growth
         </h1>
 
         <p class="lead">
@@ -96,25 +127,30 @@
         </p>
 
         <div class="hero-actions">
-          <a class="btn primary" href="#contact">
+          <a class="btn primary magnetic" href="#contact">
             <span>Start Your Project</span>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M5 12h14M12 5l7 7-7 7"></path>
-            </svg>
+            <span class="btn-icon-chip" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 12h14M12 5l7 7-7 7"></path>
+              </svg>
+            </span>
           </a>
-          <a class="btn ghost" href="#work">
+          <a class="btn ghost magnetic" href="#work">
             <span>Explore Live Work</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M7 17L17 7M7 7h10v10"></path>
+            </svg>
           </a>
         </div>
 
         <div class="hero-metrics" aria-label="Key highlights">
           <div class="metric-item">
-            <span class="metric-value">11+</span>
+            <span class="metric-value" data-count="11" data-suffix="+">11+</span>
             <span class="metric-label">Featured Projects</span>
           </div>
           <div class="metric-divider" aria-hidden="true"></div>
           <div class="metric-item">
-            <span class="metric-value">100%</span>
+            <span class="metric-value" data-count="100" data-suffix="%">100%</span>
             <span class="metric-label">Mobile Responsive</span>
           </div>
           <div class="metric-divider" aria-hidden="true"></div>
@@ -127,7 +163,8 @@
 
       <!-- Interactive Hero Showcase -->
       <div class="hero-showcase reveal" data-delay="120">
-        <div class="spotlight-browser" id="hero-spotlight">
+        <div class="spotlight-browser tilt-card" id="hero-spotlight" data-tilt-max="7">
+          <div class="tilt-glare" aria-hidden="true"></div>
           <div class="browser-chrome">
             <div class="window-dots" aria-hidden="true">
               <span></span><span></span><span></span>
@@ -154,6 +191,9 @@
               <span class="spotlight-tag" id="spotlight-tag">Interior Design Studio</span>
               <h3 id="spotlight-title">AstraKAT Designs</h3>
             </div>
+            <div class="spotlight-progress" aria-hidden="true">
+              <span id="spotlight-progress-bar"></span>
+            </div>
           </div>
 
           <div class="spotlight-switcher" role="tablist" aria-label="Switch hero project preview">
@@ -164,12 +204,18 @@
           </div>
         </div>
 
-        <div class="floating-badge badge-top" aria-hidden="true">
-          <span class="badge-icon">⚡</span>
-          <div>
-            <strong>Fast Core Web Vitals</strong>
-            <small>Optimized assets &amp; clean code</small>
+        <div class="floating-badge" aria-hidden="true">
+          <div class="floating-badge-main">
+            <span class="badge-icon">⚡</span>
+            <div>
+              <strong>Fast Core Web Vitals</strong>
+              <small>Optimized assets &amp; clean code</small>
+            </div>
           </div>
+          <span class="badge-status">
+            <span class="pulse-dot"></span>
+            99+ Speed
+          </span>
         </div>
       </div>
     </section>
@@ -312,7 +358,8 @@
           <p class="section-sub">Real websites delivering measurable credibility, leads, and growth for clients across industries.</p>
         </div>
 
-        <div class="filter-bar" role="tablist" aria-label="Filter projects by category">
+        <div class="filter-bar" id="filter-bar" role="tablist" aria-label="Filter projects by category">
+          <span class="filter-pill-indicator" id="filter-pill-indicator" aria-hidden="true"></span>
           <button type="button" class="filter-btn active" role="tab" aria-selected="true" data-filter="all">All <span class="count">11</span></button>
           <button type="button" class="filter-btn" role="tab" aria-selected="false" data-filter="business">Business &amp; SaaS <span class="count">5</span></button>
           <button type="button" class="filter-btn" role="tab" aria-selected="false" data-filter="luxury">Luxury &amp; Design <span class="count">2</span></button>
@@ -322,26 +369,26 @@
       </div>
 
       <div class="projects-grid" id="projects-grid">
-        <article class="project-card spotlight-card reveal" data-category="business" data-title="drodesign.in" data-tag="Corporate Business" data-url="http://www.drodesign.in" data-img="assets/images/drodesign.png" data-desc="Business website built for a corporate audience with clear service pages, contact forms, and a mobile-friendly layout." data-highlights="Corporate UI|Service Architecture|Lead Forms|Mobile Responsive">
+        <article class="project-card spotlight-card reveal" data-category="coaching" data-title="Manifest with Jaya" data-tag="Coaching &amp; Wellness" data-url="https://manifestwithjaya.com/" data-img="assets/images/manifest-with-jaya.jpeg" data-desc="Personalised life coaching and energy healing website featuring Jaya Kotta’s coaching programmes, manifestation resources, and client transformations." data-highlights="Personal Brand|Program Showcase|Booking &amp; Inquiries|Story-Driven Layout">
           <div class="project-media">
             <div class="mini-browser-bar" aria-hidden="true">
               <span></span><span></span><span></span>
-              <small>drodesign.in</small>
+              <small>manifestwithjaya.com</small>
             </div>
-            <img src="assets/images/drodesign.png" alt="drodesign.in — Business website screenshot" loading="lazy" />
+            <img src="assets/images/manifest-with-jaya.jpeg" alt="Manifest with Jaya — Life coaching and energy healing website" loading="lazy" />
             <div class="media-actions">
               <button type="button" class="preview-trigger">Quick Preview</button>
             </div>
           </div>
           <div class="project-body">
             <div class="project-meta">
-              <span class="project-badge">Corporate Business</span>
+              <span class="project-badge">Coaching &amp; Wellness</span>
             </div>
-            <h3><a href="http://www.drodesign.in" target="_blank" rel="noopener">drodesign.in</a></h3>
-            <p>Business website built for a corporate audience with clear service pages, contact forms, and a mobile-friendly layout.</p>
+            <h3><a href="https://manifestwithjaya.com/" target="_blank" rel="noopener">Manifest with Jaya</a></h3>
+            <p>Personalised life coaching and energy healing website featuring Jaya Kotta’s coaching programmes, manifestation resources, and client transformations.</p>
             <div class="project-footer">
               <button type="button" class="text-btn preview-trigger">Inspect Project</button>
-              <a class="visit-link" href="http://www.drodesign.in" target="_blank" rel="noopener">Visit Live ↗</a>
+              <a class="visit-link" href="https://manifestwithjaya.com/" target="_blank" rel="noopener">Visit Live ↗</a>
             </div>
           </div>
         </article>
@@ -370,30 +417,6 @@
           </div>
         </article>
 
-        <article class="project-card spotlight-card reveal" data-category="coaching" data-title="Manifest with Jaya" data-tag="Coaching &amp; Wellness" data-url="https://manifestwithjaya.com/" data-img="assets/images/manifest-with-jaya.jpeg" data-desc="Personalised life coaching and energy healing website featuring Jaya Kotta’s coaching programmes, manifestation resources, and client transformations." data-highlights="Personal Brand|Program Showcase|Booking &amp; Inquiries|Story-Driven Layout">
-          <div class="project-media">
-            <div class="mini-browser-bar" aria-hidden="true">
-              <span></span><span></span><span></span>
-              <small>manifestwithjaya.com</small>
-            </div>
-            <img src="assets/images/manifest-with-jaya.jpeg" alt="Manifest with Jaya — Life coaching and energy healing website" loading="lazy" />
-            <div class="media-actions">
-              <button type="button" class="preview-trigger">Quick Preview</button>
-            </div>
-          </div>
-          <div class="project-body">
-            <div class="project-meta">
-              <span class="project-badge">Coaching &amp; Wellness</span>
-            </div>
-            <h3><a href="https://manifestwithjaya.com/" target="_blank" rel="noopener">Manifest with Jaya</a></h3>
-            <p>Personalised life coaching and energy healing website featuring Jaya Kotta’s coaching programmes, manifestation resources, and client transformations.</p>
-            <div class="project-footer">
-              <button type="button" class="text-btn preview-trigger">Inspect Project</button>
-              <a class="visit-link" href="https://manifestwithjaya.com/" target="_blank" rel="noopener">Visit Live ↗</a>
-            </div>
-          </div>
-        </article>
-
         <article class="project-card spotlight-card reveal" data-category="business" data-title="pixel2prospect.com" data-tag="Marketing &amp; Lead Gen" data-url="http://www.pixel2prospect.com" data-img="assets/images/pixel2prospect.png" data-desc="Marketing-focused website tailored to lead-generation with landing pages, analytics setup, and on-page SEO best practices." data-highlights="Conversion Copy|Landing Pages|On-Page SEO|Analytics Setup">
           <div class="project-media">
             <div class="mini-browser-bar" aria-hidden="true">
@@ -414,30 +437,6 @@
             <div class="project-footer">
               <button type="button" class="text-btn preview-trigger">Inspect Project</button>
               <a class="visit-link" href="http://www.pixel2prospect.com" target="_blank" rel="noopener">Visit Live ↗</a>
-            </div>
-          </div>
-        </article>
-
-        <article class="project-card spotlight-card reveal" data-category="business" data-title="gnineindia.com" data-tag="Corporate Presence" data-url="https://www.gnineindia.com" data-img="assets/images/gnine.png" data-desc="Professional website developed for Gnine India, showcasing their services and expertise." data-highlights="Service Directory|Brand Authority|Responsive Grid|Contact Funnel">
-          <div class="project-media">
-            <div class="mini-browser-bar" aria-hidden="true">
-              <span></span><span></span><span></span>
-              <small>gnineindia.com</small>
-            </div>
-            <img src="assets/images/gnine.png" alt="gnineindia.com — Website screenshot" loading="lazy" />
-            <div class="media-actions">
-              <button type="button" class="preview-trigger">Quick Preview</button>
-            </div>
-          </div>
-          <div class="project-body">
-            <div class="project-meta">
-              <span class="project-badge">Corporate Presence</span>
-            </div>
-            <h3><a href="https://www.gnineindia.com" target="_blank" rel="noopener">gnineindia.com</a></h3>
-            <p>Professional website developed for Gnine India, showcasing their services and expertise.</p>
-            <div class="project-footer">
-              <button type="button" class="text-btn preview-trigger">Inspect Project</button>
-              <a class="visit-link" href="https://www.gnineindia.com" target="_blank" rel="noopener">Visit Live ↗</a>
             </div>
           </div>
         </article>
@@ -466,26 +465,50 @@
           </div>
         </article>
 
-        <article class="project-card spotlight-card reveal" data-category="coaching" data-title="rngrealty.com" data-tag="Real Estate" data-url="http://www.rngrealty.com" data-img="assets/images/rngrealty.png" data-desc="Real estate website for RNG Realty, designed to attract clients and showcase properties." data-highlights="Property Listings|Buyer Inquiry Flow|Visual Showcase|SEO Ready">
+        <article class="project-card spotlight-card reveal" data-category="business" data-title="drodesign.in" data-tag="Corporate Business" data-url="http://www.drodesign.in" data-img="assets/images/drodesign.png" data-desc="Business website built for a corporate audience with clear service pages, contact forms, and a mobile-friendly layout." data-highlights="Corporate UI|Service Architecture|Lead Forms|Mobile Responsive">
           <div class="project-media">
             <div class="mini-browser-bar" aria-hidden="true">
               <span></span><span></span><span></span>
-              <small>rngrealty.com</small>
+              <small>drodesign.in</small>
             </div>
-            <img src="assets/images/rngrealty.png" alt="rngrealty.com — Website screenshot" loading="lazy" />
+            <img src="assets/images/drodesign.png" alt="drodesign.in — Business website screenshot" loading="lazy" />
             <div class="media-actions">
               <button type="button" class="preview-trigger">Quick Preview</button>
             </div>
           </div>
           <div class="project-body">
             <div class="project-meta">
-              <span class="project-badge">Real Estate</span>
+              <span class="project-badge">Corporate Business</span>
             </div>
-            <h3><a href="http://www.rngrealty.com" target="_blank" rel="noopener">rngrealty.com</a></h3>
-            <p>Real estate website for RNG Realty, designed to attract clients and showcase properties.</p>
+            <h3><a href="http://www.drodesign.in" target="_blank" rel="noopener">drodesign.in</a></h3>
+            <p>Business website built for a corporate audience with clear service pages, contact forms, and a mobile-friendly layout.</p>
             <div class="project-footer">
               <button type="button" class="text-btn preview-trigger">Inspect Project</button>
-              <a class="visit-link" href="http://www.rngrealty.com" target="_blank" rel="noopener">Visit Live ↗</a>
+              <a class="visit-link" href="http://www.drodesign.in" target="_blank" rel="noopener">Visit Live ↗</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="project-card spotlight-card reveal" data-category="luxury" data-title="bhavanijewelers.com" data-tag="Luxury Jewelry" data-url="https://www.bhavanijewelers.com/" data-img="assets/images/bhavanijewelers.png" data-desc="Elegant jewelry website for Bhavani Jewelers, showcasing exquisite collections and craftsmanship." data-highlights="Luxury Presentation|Collection Gallery|Trust Aesthetics|Responsive Catalog">
+          <div class="project-media">
+            <div class="mini-browser-bar" aria-hidden="true">
+              <span></span><span></span><span></span>
+              <small>bhavanijewelers.com</small>
+            </div>
+            <img src="assets/images/bhavanijewelers.png" alt="bhavanijewelers.com — Jewelry website screenshot" loading="lazy" />
+            <div class="media-actions">
+              <button type="button" class="preview-trigger">Quick Preview</button>
+            </div>
+          </div>
+          <div class="project-body">
+            <div class="project-meta">
+              <span class="project-badge">Luxury Jewelry</span>
+            </div>
+            <h3><a href="https://www.bhavanijewelers.com/" target="_blank" rel="noopener">bhavanijewelers.com</a></h3>
+            <p>Elegant jewelry website for Bhavani Jewelers, showcasing exquisite collections and craftsmanship.</p>
+            <div class="project-footer">
+              <button type="button" class="text-btn preview-trigger">Inspect Project</button>
+              <a class="visit-link" href="https://www.bhavanijewelers.com/" target="_blank" rel="noopener">Visit Live ↗</a>
             </div>
           </div>
         </article>
@@ -514,26 +537,50 @@
           </div>
         </article>
 
-        <article class="project-card spotlight-card reveal" data-category="luxury" data-title="bhavanijewelers.com" data-tag="Luxury Jewelry" data-url="https://www.bhavanijewelers.com/" data-img="assets/images/bhavanijewelers.png" data-desc="Elegant jewelry website for Bhavani Jewelers, showcasing exquisite collections and craftsmanship." data-highlights="Luxury Presentation|Collection Gallery|Trust Aesthetics|Responsive Catalog">
+        <article class="project-card spotlight-card reveal" data-category="business" data-title="gnineindia.com" data-tag="Corporate Presence" data-url="https://www.gnineindia.com" data-img="assets/images/gnine.png" data-desc="Professional website developed for Gnine India, showcasing their services and expertise." data-highlights="Service Directory|Brand Authority|Responsive Grid|Contact Funnel">
           <div class="project-media">
             <div class="mini-browser-bar" aria-hidden="true">
               <span></span><span></span><span></span>
-              <small>bhavanijewelers.com</small>
+              <small>gnineindia.com</small>
             </div>
-            <img src="assets/images/bhavanijewelers.png" alt="bhavanijewelers.com — Jewelry website screenshot" loading="lazy" />
+            <img src="assets/images/gnine.png" alt="gnineindia.com — Website screenshot" loading="lazy" />
             <div class="media-actions">
               <button type="button" class="preview-trigger">Quick Preview</button>
             </div>
           </div>
           <div class="project-body">
             <div class="project-meta">
-              <span class="project-badge">Luxury Jewelry</span>
+              <span class="project-badge">Corporate Presence</span>
             </div>
-            <h3><a href="https://www.bhavanijewelers.com/" target="_blank" rel="noopener">bhavanijewelers.com</a></h3>
-            <p>Elegant jewelry website for Bhavani Jewelers, showcasing exquisite collections and craftsmanship.</p>
+            <h3><a href="https://www.gnineindia.com" target="_blank" rel="noopener">gnineindia.com</a></h3>
+            <p>Professional website developed for Gnine India, showcasing their services and expertise.</p>
             <div class="project-footer">
               <button type="button" class="text-btn preview-trigger">Inspect Project</button>
-              <a class="visit-link" href="https://www.bhavanijewelers.com/" target="_blank" rel="noopener">Visit Live ↗</a>
+              <a class="visit-link" href="https://www.gnineindia.com" target="_blank" rel="noopener">Visit Live ↗</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="project-card spotlight-card reveal" data-category="coaching" data-title="rngrealty.com" data-tag="Real Estate" data-url="http://www.rngrealty.com" data-img="assets/images/rngrealty.png" data-desc="Real estate website for RNG Realty, designed to attract clients and showcase properties." data-highlights="Property Listings|Buyer Inquiry Flow|Visual Showcase|SEO Ready">
+          <div class="project-media">
+            <div class="mini-browser-bar" aria-hidden="true">
+              <span></span><span></span><span></span>
+              <small>rngrealty.com</small>
+            </div>
+            <img src="assets/images/rngrealty.png" alt="rngrealty.com — Website screenshot" loading="lazy" />
+            <div class="media-actions">
+              <button type="button" class="preview-trigger">Quick Preview</button>
+            </div>
+          </div>
+          <div class="project-body">
+            <div class="project-meta">
+              <span class="project-badge">Real Estate</span>
+            </div>
+            <h3><a href="http://www.rngrealty.com" target="_blank" rel="noopener">rngrealty.com</a></h3>
+            <p>Real estate website for RNG Realty, designed to attract clients and showcase properties.</p>
+            <div class="project-footer">
+              <button type="button" class="text-btn preview-trigger">Inspect Project</button>
+              <a class="visit-link" href="http://www.rngrealty.com" target="_blank" rel="noopener">Visit Live ↗</a>
             </div>
           </div>
         </article>
@@ -596,23 +643,26 @@
         <p class="section-sub">A clear, collaborative workflow paired with engineering standards that drive measurable business growth.</p>
       </div>
 
-      <div class="process-grid reveal">
-        <div class="process-step">
+      <div class="process-grid reveal" id="process-grid">
+        <div class="process-line" aria-hidden="true">
+          <span class="process-line-fill" id="process-line-fill"></span>
+        </div>
+        <div class="process-step spotlight-card" data-step="0">
           <span class="step-num">01</span>
           <h3>Discovery &amp; Strategy</h3>
           <p>We align on your business goals, target audience, and conversion objectives before writing a single line of code.</p>
         </div>
-        <div class="process-step">
+        <div class="process-step spotlight-card" data-step="1">
           <span class="step-num">02</span>
           <h3>UI/UX &amp; Structure</h3>
           <p>Clean layouts, clear visual hierarchy, and mobile-first user journeys engineered to build immediate visitor trust.</p>
         </div>
-        <div class="process-step">
+        <div class="process-step spotlight-card" data-step="2">
           <span class="step-num">03</span>
           <h3>Build &amp; SEO Setup</h3>
           <p>Precision WordPress or custom development with optimized media, semantic code, and foundational on-page SEO.</p>
         </div>
-        <div class="process-step">
+        <div class="process-step spotlight-card" data-step="3">
           <span class="step-num">04</span>
           <h3>Launch &amp; Support</h3>
           <p>Thorough cross-device testing, smooth deployment, and reliable ongoing maintenance as your business grows.</p>
@@ -754,7 +804,21 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <div class="footer-brand">
-        <span class="brand-mark" aria-hidden="true">HS</span>
+        <span class="brand-mark" aria-hidden="true">
+          <svg class="brand-svg" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="hs-grad-ftr" x1="4" y1="4" x2="36" y2="36" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#38bdf8"/>
+                <stop offset="55%" stop-color="#818cf8"/>
+                <stop offset="100%" stop-color="#c084fc"/>
+              </linearGradient>
+            </defs>
+            <rect x="1.5" y="1.5" width="37" height="37" rx="10.5" stroke="url(#hs-grad-ftr)" stroke-opacity="0.55" stroke-width="1.25"/>
+            <path class="logo-glyph logo-glow" d="M10.5 11.5V28.5M18.5 11.5V28.5M10.5 20H18.5M29.5 12.5H24C22.6 12.5 22 13.3 22 14.5V17.2C22 18.4 22.8 19.2 24 19.4L27.5 20C28.8 20.2 29.5 21 29.5 22.3V26.2C29.5 27.6 28.7 28.5 27.2 28.5H22" stroke="url(#hs-grad-ftr)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <path class="logo-glyph logo-core" d="M10.5 11.5V28.5M18.5 11.5V28.5M10.5 20H18.5M29.5 12.5H24C22.6 12.5 22 13.3 22 14.5V17.2C22 18.4 22.8 19.2 24 19.4L27.5 20C28.8 20.2 29.5 21 29.5 22.3V26.2C29.5 27.6 28.7 28.5 27.2 28.5H22" stroke="#f8fafc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle class="logo-node" cx="30" cy="12.5" r="2.1" fill="#38bdf8"/>
+          </svg>
+        </span>
         <div>
           <strong>Hitesh Sapariya</strong>
           <p>© <span id="year">2026</span> Hitesh Sapariya — Professional Website and Application Developer</p>
@@ -773,9 +837,35 @@
   <div id="project-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
     <div class="modal-backdrop" data-close-modal="true"></div>
     <div class="modal-dialog">
-      <button type="button" class="modal-close" id="modal-close" aria-label="Close project preview">✕</button>
-      <div class="modal-media">
-        <img id="modal-img" src="" alt="" />
+      <div class="modal-topbar">
+        <div class="modal-nav-group">
+          <button type="button" class="modal-nav-btn" id="modal-prev" aria-label="Previous project" title="Previous (←)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg>
+          </button>
+          <span id="modal-counter" class="modal-counter">01 / 11</span>
+          <button type="button" class="modal-nav-btn" id="modal-next" aria-label="Next project" title="Next (→)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 18l6-6-6-6"></path></svg>
+          </button>
+        </div>
+
+        <div class="viewport-switcher" role="group" aria-label="Preview viewport size">
+          <button type="button" class="viewport-btn active" data-viewport="desktop" aria-pressed="true" title="Desktop preview">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"></rect><path d="M8 21h8M12 17v4"></path></svg>
+            <span>Desktop</span>
+          </button>
+          <button type="button" class="viewport-btn" data-viewport="mobile" aria-pressed="false" title="Mobile preview">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2"></rect><line x1="12" y1="18" x2="12.01" y2="18"></line></svg>
+            <span>Mobile</span>
+          </button>
+        </div>
+
+        <button type="button" class="modal-close" id="modal-close" aria-label="Close project preview">✕</button>
+      </div>
+
+      <div class="modal-media" id="modal-media">
+        <div class="modal-device-frame" id="modal-device-frame">
+          <img id="modal-img" src="" alt="" />
+        </div>
       </div>
       <div class="modal-content">
         <span id="modal-tag" class="project-badge"></span>
@@ -783,7 +873,7 @@
         <p id="modal-desc"></p>
         <div id="modal-highlights" class="modal-highlights"></div>
         <div class="modal-actions">
-          <a id="modal-live-link" class="btn primary" href="#" target="_blank" rel="noopener">
+          <a id="modal-live-link" class="btn primary magnetic" href="#" target="_blank" rel="noopener">
             <span>Visit Live Website</span>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
               <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
@@ -797,9 +887,34 @@
     </div>
   </div>
 
-  <!-- Back to top button -->
-  <button id="back-to-top" class="back-to-top" type="button" aria-label="Back to top" title="Back to top">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <!-- Quick Command Palette (Ctrl+K / Cmd+K) -->
+  <div id="cmd-palette" class="cmd-palette" role="dialog" aria-modal="true" aria-label="Quick navigation and actions" hidden>
+    <div class="cmd-backdrop" data-close-cmd="true"></div>
+    <div class="cmd-dialog">
+      <div class="cmd-input-wrap">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <circle cx="11" cy="11" r="8"></circle>
+          <path d="m21 21-4.3-4.3"></path>
+        </svg>
+        <input id="cmd-input" type="text" placeholder="Search sections, projects, or actions..." autocomplete="off" spellcheck="false" />
+        <kbd class="cmd-esc">ESC</kbd>
+      </div>
+      <div id="cmd-list" class="cmd-list" role="listbox"></div>
+      <div class="cmd-footer">
+        <span><kbd>↑</kbd><kbd>↓</kbd> Navigate</span>
+        <span><kbd>↵</kbd> Open</span>
+        <span><kbd>ESC</kbd> Close</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Back to top button with SVG progress ring -->
+  <button id="back-to-top" class="back-to-top magnetic" type="button" aria-label="Back to top" title="Back to top">
+    <svg class="progress-ring" viewBox="0 0 48 48" aria-hidden="true">
+      <circle class="progress-ring-track" cx="24" cy="24" r="21"></circle>
+      <circle class="progress-ring-fill" id="btt-ring-fill" cx="24" cy="24" r="21"></circle>
+    </svg>
+    <svg class="btt-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
       <path d="M18 15l-6-6-6 6"></path>
     </svg>
   </button>
